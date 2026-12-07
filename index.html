@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora sencilla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tema.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="hero">
+    <section class="intro">
+      <span class="pildora"><span class="punto"></span>Calculadora · ADSO</span>
+      <h1>Calcula <span class="titulo-grad">sin límites.</span></h1>
+      <p class="lead">Una calculadora rápida y clara, con historial de operaciones. Úsala con el mouse o con tu teclado.</p>
+
+      <div class="acciones">
+        <a class="boton" href="#calc">Empezar a calcular</a>
+        <button class="boton sec" id="btn-borrar-historial" type="button">Borrar historial</button>
+      </div>
+
+      <div class="stats">
+        <div><strong id="stat-ops">0</strong><span>Operaciones</span></div>
+        <div><strong id="stat-hist">0</strong><span>En historial</span></div>
+        <div><strong id="stat-ultimo">–</strong><span>Último resultado</span></div>
+      </div>
+    </section>
+
+    <section class="escenario" id="calc">
+      <article class="tarjeta calculadora flota" data-tilt>
+        <span class="badge">Básica</span>
+
+        <div class="pantalla" aria-live="polite">
+          <div id="operacion" class="operacion"></div>
+          <div id="resultado" class="resultado">0</div>
+        </div>
+
+        <div class="teclas">
+          <button data-accion="limpiar" class="tecla especial">C</button>
+          <button data-accion="borrar" class="tecla especial">⌫</button>
+          <button data-accion="porcentaje" class="tecla especial">%</button>
+          <button data-operador="/" class="tecla operador">÷</button>
+
+          <button data-numero="7" class="tecla">7</button>
+          <button data-numero="8" class="tecla">8</button>
+          <button data-numero="9" class="tecla">9</button>
+          <button data-operador="*" class="tecla operador">×</button>
+
+          <button data-numero="4" class="tecla">4</button>
+          <button data-numero="5" class="tecla">5</button>
+          <button data-numero="6" class="tecla">6</button>
+          <button data-operador="-" class="tecla operador">−</button>
+
+          <button data-numero="1" class="tecla">1</button>
+          <button data-numero="2" class="tecla">2</button>
+          <button data-numero="3" class="tecla">3</button>
+          <button data-operador="+" class="tecla operador">+</button>
+
+          <button data-numero="0" class="tecla cero">0</button>
+          <button data-accion="punto" class="tecla">.</button>
+          <button data-accion="igual" class="tecla igual">=</button>
+        </div>
+      </article>
+
+      <article class="tarjeta historial flota" style="--d:-3s" data-tilt>
+        <span class="badge">Historial</span>
+        <ul id="lista-historial" class="lista"></ul>
+        <p class="ayuda">Toca una operación para reutilizar su resultado.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="js/efectos.js"></script>
+  <script src="js/calculadora.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+/* Estilos propios de la calculadora (el tema general está en tema.css) */
+.escenario {
+  display: grid;
+  gap: 1.75rem;
+  justify-items: center;
+}
+
+.calculadora,
+.historial {
+  width: 100%;
+  max-width: 370px;
+  padding: 1.4rem;
+}
+
+.calculadora { rotate: -1.5deg; }
+.historial { rotate: 1.5deg; }
+
+.pantalla {
+  margin: 1rem 0;
+  padding: 0.8rem 1.1rem;
+  min-height: 98px;
+  text-align: right;
+  background: rgba(5, 5, 12, 0.75);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+}
+
+.operacion { min-height: 1.4rem; font-size: 0.95rem; color: var(--suave); }
+
+.resultado {
+  font-size: 2.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+.resultado.pop { animation: pop 0.3s ease-out; }
+.resultado.error { font-size: 1.05rem; color: #ff6b6b; }
+
+.teclas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+.tecla {
+  padding: 1rem 0;
+  font: inherit;
+  font-size: 1.25rem;
+  color: var(--texto);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.2s, box-shadow 0.2s;
+}
+.tecla:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-2px); }
+.tecla:active { transform: scale(0.94); }
+
+.tecla.especial { color: var(--cian); }
+.tecla.operador {
+  color: #1a1206;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--naranja), var(--amarillo));
+  border-color: transparent;
+}
+.tecla.operador.activo { outline: 3px solid var(--cian); box-shadow: 0 0 20px rgba(34, 229, 255, 0.6); }
+.tecla.igual {
+  color: #06210f;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--amarillo), var(--verde));
+  border-color: transparent;
+}
+.tecla.cero { grid-column: span 2; }
+
+/* Historial */
+.lista { list-style: none; margin: 1rem 0 0.5rem; padding: 0; display: grid; gap: 0.5rem; }
+.lista button {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  font: inherit;
+  text-align: left;
+  color: var(--texto);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+  animation: pop 0.35s ease-out;
+}
+.lista button:hover { border-color: var(--amarillo); transform: translateX(4px); }
+.lista .vacio { color: var(--suave); font-size: 0.9rem; padding: 0.4rem 0; }
+.ayuda { margin: 0.5rem 0 0; font-size: 0.8rem; color: var(--suave); }
+
+@media (min-width: 901px) {
+  .escenario { justify-items: end; }
+}
